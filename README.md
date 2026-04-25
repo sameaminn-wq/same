@@ -1,116 +1,55 @@
-# Astro Netlify Sanity Starter
+# عقاراتي - نظام إدارة العقارات | Aqarati Real Estate Management System
 
-![Astro Netlify Sanity Starter](https://assets.stackbit.com/docs/astro-sanity-starter-thumb.jpg)
+نظام إدارة عقارات احترافي متكامل مبني بـ Next.js و React و TypeScript و Tailwind CSS
 
-[Live Demo](https://astro-sanity-starter-demo.netlify.app/)
+## المميزات
 
-Netlify Astro and Sanity minimal starter with [visual editing](https://docs.netlify.com/visual-editor/overview/).
+### الواجهة العامة
+- **الصفحة الرئيسية**: تصميم احترافي مع قسم البطل، العقارات المميزة، الخدمات، ولماذا نحن
+- **معرض العقارات**: عرض شبكي مع بحث وفلترة متقدمة (نوع العقار، نوع العرض، المدينة)
+- **تفاصيل العقار**: صفحة تفصيلية مع معرض صور، المواصفات، المميزات، ومعلومات الوكيل
+- **من نحن**: صفحة تعريفية بالشركة والفريق
+- **تواصل معنا**: نموذج تواصل مع معلومات الاتصال
 
-| Prerequisites                                                                |
-| :--------------------------------------------------------------------------- |
-| [Node.js](https://nodejs.org/) v20.+                                         |
-| (optional) [nvm](https://github.com/nvm-sh/nvm) for Node version management. |
+### لوحة التحكم (Dashboard)
+- **لوحة إحصائيات**: نظرة عامة على العقارات، الرسائل، المشاهدات
+- **إدارة العقارات**: إضافة، تعديل، حذف العقارات مع جدول متقدم
+- **إدارة المستخدمين**: (للمدير فقط) إضافة وإدارة المستخدمين والصلاحيات
+- **الرسائل**: عرض وإدارة رسائل العملاء
+- **الإعدادات**: إعدادات الملف الشخصي، الإشعارات، الأمان
 
-## Getting Started
+### نظام الأدوار والصلاحيات
+| الصلاحية | المدير (Admin) | الموظف (Employee) | السكرتارية (Secretary) |
+|---|---|---|---|
+| لوحة التحكم | ✓ | ✓ | ✓ |
+| إدارة العقارات | ✓ (كامل) | ✓ (إضافة/تعديل) | ✗ |
+| إدارة المستخدمين | ✓ | ✗ | ✗ |
+| الرسائل | ✓ | عرض فقط | ✓ |
+| الإعدادات | ✓ (كامل) | عرض فقط | عرض فقط |
 
-Create local project from this repo and run:
+## التقنيات المستخدمة
 
-```txt
+- **Next.js 16** - إطار عمل React للـ Full-Stack
+- **TypeScript** - للأمان النوعي
+- **Tailwind CSS v4** - للتصميم
+- **Lucide React** - للأيقونات
+- **RTL Support** - دعم كامل للعربية
+
+## التشغيل
+
+```bash
 npm install
-```
-
-### Sign Into Sanity
-
-If you are not already signed into Sanity via the CLI, install the CLI package and then run the login command.
-
-```txt
-npm install -g @sanity/cli
-sanity login
-```
-
-This will open a browser and walk you through the authentication process.
-
-### Import Content
-
-Once authenticated, you'll be able to create a Sanity project and import content.
-
-```txt
-npm run create-project
-```
-
-_Note: You may want to sign into Sanity in the browser and rename your project._
-
-Once the project exists and you've set the environment variables, you can import the content.
-
-```txt
-npm run import {projectId}
-```
-
-Replace `{projectId}` with the project ID output from the previous command.
-
-### Store Sanity Values
-
-Sign into Sanity to create an editor token, navigate to the following address (replace the `SANITY_PROJECT_ID` with your project ID) `https://www.sanity.io/manage/personal/project/SANITY_PROJECT_ID/api#tokens`. Then create `.env` file in you repo, copy & paste the following environment variables into the file and set their values.
-
-```txt
-SANITY_PROJECT_ID="..."
-SANITY_DATASET="..."
-SANITY_TOKEN="..."
-```
-
-### Run Sanity Studio
-
-Sanity Studio code exists for this project in the `studio` directory. First, install the dependencies in this directory.
-
-```txt
-cd studio
-npm install
-```
-
-Then create a `.env` file in the `studio` directory with the following environment variables and set their values:
-
-```txt
-SANITY_STUDIO_PROJECT_ID="..."
-SANITY_STUDIO_DATASET="..."
-```
-
-Then run the studio locally.
-
-```txt
-sanity dev
-```
-
-If you want to see the content, you can open your browser and navigate to localhost:3333.
-
-### Start Development Server
-
-Then you can run the Astro.js development server in root directory:
-
-```txt
 npm run dev
 ```
 
-Install Netlify Visual Editor CLI:
+ثم افتح [http://localhost:3000](http://localhost:3000)
 
-```txt
-npm install -g @stackbit/cli
-```
+## الحسابات التجريبية
 
-And the Stackbit development server.
+| البريد الإلكتروني | الدور | الوصول |
+|---|---|---|
+| admin@aqarat.com | مدير | تحكم كامل |
+| sara@aqarat.com | موظف | وصول محدود |
+| fatima@aqarat.com | سكرتارية | الرسائل فقط |
 
-```txt
-stackbit dev
-```
-
-This outputs your own Netlify Visual Editor URL. Open this, register or sign in, and you will be directed to Netlify Visual Editor for your new project.
-
-## Next Steps
-
-Here are a few suggestions on what to do next if you're new to Netlify Visual Editor:
-
-- Learn [how Netlify Visual Editor works](https://docs.netlify.com/visual-editor/concepts/how-visual-editor-works/)
-- Check [Netlify Visual Editor reference documentation](https://visual-editor-reference.netlify.com/)
-
-## Support
-
-If you get stuck along the way, get help in our [support forums](https://answers.netlify.com/).
+> كلمة المرور: أي قيمة (نظام تجريبي)
